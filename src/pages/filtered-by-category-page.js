@@ -1,0 +1,17 @@
+import { useFetchFilteredByCategories } from "@/hooks/use-fetch-filtered-by-categories";
+import { useParams } from "react-router-dom";
+import { ProductList } from "@/components/product-list";
+
+export function FilteredByCategoryPage() {
+  const params = useParams();
+  const { categories, isLoading, error } = useFetchFilteredByCategories();
+
+  return (
+    <ProductList
+      products={categories}
+      isLoading={isLoading}
+      error={error}
+      title={params.category[0].toUpperCase() + params.category.slice(1)}
+    />
+  );
+}
